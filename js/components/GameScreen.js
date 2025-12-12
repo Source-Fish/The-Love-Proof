@@ -116,7 +116,7 @@ export function GameScreen() {
                 updateDisplay();
 
                 // Audio/Haptic Effects
-                if (timeLeft <= 300 && timeLeft > 0) {
+                if (timeLeft <= 10 && timeLeft > 0) {
                     SFX.heartbeat();
                     timerDisplay.classList.add('text-brand-crimson', 'scale-110');
                     setTimeout(() => timerDisplay.classList.remove('scale-110'), 200);
