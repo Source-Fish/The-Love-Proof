@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Love Proof</title>
+    <!-- Google Fonts: Playfair Display (Headers) & Outfit (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0a0a0a', 
+                            gray: '#171717',
+                            red: '#7f1d1d', // red-900
+                            crimson: '#991b1b', // red-800
+                            gold: '#d4af37', // metallic gold
+                            goldLight: '#f3e5ab',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+        }
+        .glass-panel {
+            background: rgba(23, 23, 23, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .text-gradient-gold {
+            background: linear-gradient(to right, #d4af37, #f3e5ab, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+        /* Custom Scrollbar for inner content */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="overflow-hidden selection:bg-brand-red selection:text-white touch-none">
+    <div id="app" class="relative h-screen w-full flex flex-col items-center justify-center p-4 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="fixed inset-0 z-0 pointer-events-none">
+            <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-brand-red/20 rounded-full blur-[120px] animate-pulse-slow"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-brand-red/10 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 1.5s;"></div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="relative z-10 w-full max-w-md mx-auto glass-panel p-6 rounded-2xl shadow-2xl border-t border-white/10 opacity-0 animate-fade-in max-h-[90vh] overflow-y-auto custom-scrollbar flex flex-col">
+            <!-- Dynamic Content Injected Here -->
+            <div class="text-center">
+                <div class="w-16 h-16 border-t-2 border-brand-gold rounded-full animate-spin mx-auto"></div>
+                <p class="mt-4 text-brand-gold font-serif italic">Loading TLP...</p>
+            </div>
+        </main>
+        
+        <footer class="fixed bottom-4 text-center w-full z-10 opacity-40 text-xs font-sans tracking-widest uppercase pointer-events-none">
+            The Love Proof
+        </footer>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
