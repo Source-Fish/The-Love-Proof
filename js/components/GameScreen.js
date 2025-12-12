@@ -1,5 +1,6 @@
 import { store } from '../state.js';
 import { daress } from '../data.js';
+import { SFX } from '../sfx.js';
 
 export function GameScreen() {
     const state = store.getState();
@@ -16,17 +17,12 @@ export function GameScreen() {
     const container = document.createElement('div');
     container.className = 'w-full flex flex-col items-center animate-fade-in text-center';
 
-    // Helper to get active player name
     const getActivePlayer = () => {
         if (currentDare.turn === 'his') return players.hisName;
         if (currentDare.turn === 'her') return players.herName;
         return `${players.hisName} & ${players.herName}`;
     };
 
-    // Helper to get passive player name (who the action is done TO, usually)
-    // Simplified logic: correct names are passed into content function
-
-    // --- STAGE 1: HIDDEN (Pass The Phone) ---
     if (turnStage === 'HIDDEN') {
         container.innerHTML = `
             <div class="space-y-6 pt-10">
@@ -40,14 +36,14 @@ export function GameScreen() {
         `;
 
         container.querySelector('#revealBtn').onclick = () => {
+            SFX.init();
+            SFX.click();
             store.setState({
                 game: { ...game, turnStage: 'REVEALED' }
             });
         };
-    }
-
-    // --- STAGE 2: REVEALED (The Dare) ---
-    else if (turnStage === 'REVEALED') {
+    } else if (turnStage === 'REVEALED') {
+        // --- STAGE 2: REVEALED ---
         const contentHTML = currentDare.content(players.hisName, players.herName);
 
         container.innerHTML = `
@@ -85,7 +81,7 @@ export function GameScreen() {
         const timerContainer = container.querySelector('#timerContainer');
         const timerDisplay = container.querySelector('#timerDisplay');
 
-        // Check for Dev Mode
+        // Checks
         const isDevMode = new URLSearchParams(window.location.search).has('dev');
         if (isDevMode && currentDare.timer) {
             devSkipBtn.classList.remove('hidden');
@@ -95,28 +91,22 @@ export function GameScreen() {
             };
         }
 
-        // Timer Logic
         let timerInterval;
-        let timeLeft = currentDare.timer; // Seconds
+        let timeLeft = currentDare.timer;
 
-        // If no timer, change button to "Task Complete" immediately
         if (!currentDare.timer) {
             actionBtn.textContent = "Task Complete";
-            actionBtn.onclick = completeTurn;
-        } else {
-            // Timer Exists
             actionBtn.onclick = () => {
-                // If timer hasn't started, start it
-                if (actionBtn.textContent !== "Task Complete") {
-                    startTimer();
-                } else {
-                    completeTurn();
-                }
+                SFX.click();
+                completeTurn();
             };
+        } else {
+            // Auto-start timer immediately
+            startTimer();
         }
 
         function startTimer() {
-            actionBtn.style.display = 'none'; // Hide button during timer
+            actionBtn.style.display = 'none';
             timerContainer.classList.remove('hidden');
             timerContainer.classList.add('flex');
             updateDisplay();
@@ -124,6 +114,14 @@ export function GameScreen() {
             timerInterval = setInterval(() => {
                 timeLeft--;
                 updateDisplay();
+
+                // Audio/Haptic Effects
+                if (timeLeft <= 300 && timeLeft > 0) {
+                    SFX.heartbeat();
+                    timerDisplay.classList.add('text-brand-crimson', 'scale-110');
+                    setTimeout(() => timerDisplay.classList.remove('scale-110'), 200);
+                }
+
                 if (timeLeft <= 0) {
                     clearInterval(timerInterval);
                     timerFinished();
@@ -138,9 +136,8 @@ export function GameScreen() {
         }
 
         function timerFinished() {
-            // Play sound? (Browser policy might block)
-            // navigator.vibrate(200); 
-            timerDisplay.classList.remove('text-brand-red');
+            SFX.success();
+            timerDisplay.classList.remove('text-brand-red', 'text-brand-crimson');
             timerDisplay.classList.add('text-green-500');
 
             actionBtn.textContent = "Task Complete";
@@ -149,7 +146,6 @@ export function GameScreen() {
         }
 
         function completeTurn() {
-            // Next Turn
             store.setState({
                 game: {
                     ...game,

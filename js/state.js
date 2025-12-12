@@ -1,6 +1,6 @@
 
 // Initial State
-const initialState = {
+const defaultState = {
     step: 'WELCOME', // WELCOME, NAMES, RULES, PREP, GAME, CERTIFICATE
     players: {
         hisName: '',
@@ -14,17 +14,27 @@ const initialState = {
     }
 };
 
+// Load from localStorage or use default
+const savedState = localStorage.getItem('tlp_state');
+const initialState = savedState ? JSON.parse(savedState) : defaultState;
+
 class Store {
     constructor(initialState) {
         this.state = new Proxy(initialState, {
             set: (target, property, value) => {
                 target[property] = value;
                 this.notify();
+                this.persist(); // Save on every change
                 return true;
             }
         });
         this.listeners = [];
     }
+
+    persist() {
+        localStorage.setItem('tlp_state', JSON.stringify(this.state));
+    }
+
 
     // Get current state
     getState() {

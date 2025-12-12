@@ -26,7 +26,7 @@ export function RulesScreen() {
 
     const rules = [
         { title: "No Turning Back", text: "Quitting is cheating. True love doesn't hesitate." },
-        { title: "Pass The Phone", text: "Read your dare silently, perform it, then pass the phone back." },
+        { title: "Pass The Phone", text: "Read the title ALOUD to your partner. Read the rest silently." },
         { title: "Total Vulnerability", text: "Leave shyness at the door." },
         { title: "The Consequence", text: "The one who quits admits they cannot be trusted." },
         { title: "Secrets", text: "Do not tell your partner what your dare is beforehand." }

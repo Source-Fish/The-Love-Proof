@@ -1,4 +1,5 @@
 import { store } from '../state.js';
+import { SFX } from '../sfx.js';
 
 export function WelcomeScreen() {
     const container = document.createElement('div');
@@ -41,6 +42,8 @@ export function WelcomeScreen() {
 
     // Event Listener
     button.addEventListener('click', () => {
+        SFX.init(); // Important to unlock AudioContext
+        SFX.click();
         store.setGameStep('NAMES');
     });
 
