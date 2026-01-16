@@ -143,6 +143,10 @@ export function GameScreen() {
             actionBtn.textContent = "Task Complete";
             actionBtn.style.display = 'block';
             actionBtn.classList.replace('bg-brand-red', 'bg-green-600');
+            actionBtn.onclick = () => {
+                SFX.click();
+                completeTurn();
+            };
         }
 
         function completeTurn() {
